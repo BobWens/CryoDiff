@@ -43,7 +43,7 @@ chimera --version
 
 # CryoDiff Usage Guide
 
-This guide describes how to use CryoDiff to predict the binding affinity of a given reconstruction map.
+This guide describes how to use CryoDiff to enhance a given cryo-EM reconstruction map and to estimate its voxel-wise uncertainty (pMDD).
 ## 1. Activate the Conda Environment
 
 ```bash
@@ -58,7 +58,7 @@ cd /path/to/input/cryodiff
 ## 3. Run CryoDiff
 
 ```bash
-python /path/to/cryodiff/predict.py --pmdd --res 3.3 -map_file /path/to/input/reconstruction_map.mrc --pdb_id out_file_prefix --out_dir /path/to/output/directory
+python /path/to/cryodiff/predict.py --pmdd --res 3.3 --map_file /path/to/input/reconstruction_map.mrc --pdb_id out_file_prefix --out_dir /path/to/output/directory
 ```
 The `--pmdd` option is used to specify if CryoDiff will output the pMDD map for the enhanced map.
 The `--pdb_id` option is used to specify the prefix of the output enhanced map file.
