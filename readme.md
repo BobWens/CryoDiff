@@ -30,8 +30,36 @@ pip install matplotlib
 pip install psutil
 pip install pyhmmer
 pip install joblib
+pip install pandas
+pip install tqdm
 ```
-## 4. Install Chimera
+
+## 4. Download Model Weights
+
+Download the two required checkpoints from the
+[CryoDiff v1.0 release](https://github.com/BobWens/CryoDiff/releases/tag/v1.0):
+
+- [`diffusion_train_300.pth`](https://github.com/BobWens/CryoDiff/releases/download/v1.0/diffusion_train_300.pth)
+- [`gnn.pth`](https://github.com/BobWens/CryoDiff/releases/download/v1.0/gnn.pth)
+
+Place them in the repository's `models` directory:
+
+```text
+CryoDiff/
+└── models/
+    ├── diffusion_train_300.pth
+    └── gnn.pth
+```
+
+`diffusion_train_300.pth` is the CryoDiff map-enhancement model.
+`gnn.pth` is the ModelAngelo GNN checkpoint used by `build.py`.
+
+The first run of `build.py` also downloads the official ModelAngelo
+`nucleotides` model bundle, including the C-alpha U-Net checkpoint, from
+Zenodo into the PyTorch cache directory. No additional manual download is
+required for that stage.
+
+## 5. Install Chimera
 
 Download and install Chimera from https://www.cgl.ucsf.edu/chimera/download.html.
 
@@ -77,4 +105,13 @@ The current version of ModelAngelo only supports protein modeling, but we will a
 ```bash
 python /path/to/cryodiff/run_example.py
 ```
-This command will download the PDB 8JRV from the RCSB PDB and run CryoDiff and ModelAngelo on it. The output files will be stored in the `example/output_cryodiff` and `example/output_modelangelo` directories.
+The example input map and FASTA file for PDB 8JRV are included in `example/inputs`.
+This command runs CryoDiff and ModelAngelo on them. The output files will be
+stored in the `example/outputs_cryodiff` and `example/outputs_modelangelo`
+directories.
+
+# License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for
+details. The repository includes code adapted from ModelAngelo, which is also
+distributed under the MIT License.
