@@ -49,7 +49,7 @@ This guide describes how to use CryoDiff to predict the binding affinity of a gi
 ```bash
 conda activate cryodiff
 ```
-## 2. Chage Directory to the Input Directory
+## 2. Change Directory to the Input Directory
 
 ```bash
 cd /path/to/input/cryodiff

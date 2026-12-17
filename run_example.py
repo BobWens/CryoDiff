@@ -8,7 +8,7 @@ os.makedirs(os.path.join(cur_dir, f'example/outputs_cryodiff/{pdb_id}'), exist_o
 
 cmd = ['python', os.path.join(cur_dir, 'predict.py'), 
     '--pmdd',
-    '--res', '3.3'
+    '--res', '3.3',
     '--map_file', map_file, 
     '--pdb_id', pdb_id, 
     '--out_dir', os.path.join(cur_dir, f'example/outputs_cryodiff/{pdb_id}'),
