@@ -1,0 +1,726 @@
+2025-06-01 16:35:49,480 - Data information:
+ data_set_name: ENHDataset
+ data_dir: /home/wenbocheng/dif/large_data/box/train
+ val_data_dir: /home/wenbocheng/dif/large_data/box/validation
+
+2025-06-01 16:35:49,804 - Env information:
+ using cuda: True
+ device: cuda
+ number of gpus: 2
+
+2025-06-01 16:35:49,805 - Sampler information:
+ beta_start: 0.00085
+ beta_end: 0.025
+ number of training steps: 1000
+
+2025-06-01 16:35:53,517 - Loading model from /home/wenbocheng/dif/experiment/exp_19/checkpoint/diffusion_train_current.pth.
+ <All keys matched successfully>
+2025-06-01 16:35:53,519 - Model information:
+ model_name: diffusion
+ number of heads: 4
+ number of embedding dimensions: 32
+ diffusion model: DataParallel(
+  (module): Diffusion(
+    (time_embedding): TimeEmbedding(
+      (linear_1): Linear(in_features=32, out_features=128, bias=True)
+      (linear_2): Linear(in_features=128, out_features=128, bias=True)
+    )
+    (unet): UNET(
+      (encoders): ModuleList(
+        (0): SwitchSequential(
+          (0): Conv3d(2, 32, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+        )
+        (1): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 32, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(32, 32, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=32, bias=True)
+            (groupnorm_merged): GroupNorm(4, 32, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(32, 32, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Identity()
+          )
+        )
+        (2): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 32, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(32, 32, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=32, bias=True)
+            (groupnorm_merged): GroupNorm(4, 32, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(32, 32, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Identity()
+          )
+        )
+        (3): SwitchSequential(
+          (0): Conv3d(32, 32, kernel_size=(3, 3, 3), stride=(2, 2, 2), padding=(1, 1, 1))
+        )
+        (4): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 32, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(32, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=64, bias=True)
+            (groupnorm_merged): GroupNorm(4, 64, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(64, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(32, 64, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+        (5): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 64, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(64, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=64, bias=True)
+            (groupnorm_merged): GroupNorm(4, 64, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(64, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Identity()
+          )
+        )
+        (6): SwitchSequential(
+          (0): Conv3d(64, 64, kernel_size=(3, 3, 3), stride=(2, 2, 2), padding=(1, 1, 1))
+        )
+        (7): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 64, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(64, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=128, bias=True)
+            (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(64, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+          (1): UNET_AttentionBlock(
+            (groupnorm): GroupNorm(4, 128, eps=1e-06, affine=True)
+            (conv_input): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+            (layernorm_1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+            (attention_1): SelfAttention(
+              (in_proj): Linear(in_features=128, out_features=384, bias=False)
+              (out_proj): Linear(in_features=128, out_features=128, bias=True)
+            )
+            (layernorm_3): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+            (linear_geglu_1): Linear(in_features=128, out_features=1024, bias=True)
+            (linear_geglu_2): Linear(in_features=512, out_features=128, bias=True)
+            (conv_output): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+        (8): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=128, bias=True)
+            (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Identity()
+          )
+          (1): UNET_AttentionBlock(
+            (groupnorm): GroupNorm(4, 128, eps=1e-06, affine=True)
+            (conv_input): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+            (layernorm_1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+            (attention_1): SelfAttention(
+              (in_proj): Linear(in_features=128, out_features=384, bias=False)
+              (out_proj): Linear(in_features=128, out_features=128, bias=True)
+            )
+            (layernorm_3): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+            (linear_geglu_1): Linear(in_features=128, out_features=1024, bias=True)
+            (linear_geglu_2): Linear(in_features=512, out_features=128, bias=True)
+            (conv_output): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+        (9): SwitchSequential(
+          (0): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(2, 2, 2), padding=(1, 1, 1))
+        )
+        (10): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=128, bias=True)
+            (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Identity()
+          )
+        )
+        (11): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=128, bias=True)
+            (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Identity()
+          )
+        )
+      )
+      (bottleneck): SwitchSequential(
+        (0): UNET_ResidualBlock(
+          (groupnorm_feature): GroupNorm(4, 128, eps=1e-05, affine=True)
+          (conv_feature): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+          (linear_time): Linear(in_features=128, out_features=128, bias=True)
+          (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+          (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+          (residual_layer): Identity()
+        )
+        (1): UNET_AttentionBlock(
+          (groupnorm): GroupNorm(4, 128, eps=1e-06, affine=True)
+          (conv_input): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          (layernorm_1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+          (attention_1): SelfAttention(
+            (in_proj): Linear(in_features=128, out_features=384, bias=False)
+            (out_proj): Linear(in_features=128, out_features=128, bias=True)
+          )
+          (layernorm_3): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+          (linear_geglu_1): Linear(in_features=128, out_features=1024, bias=True)
+          (linear_geglu_2): Linear(in_features=512, out_features=128, bias=True)
+          (conv_output): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+        )
+        (2): UNET_ResidualBlock(
+          (groupnorm_feature): GroupNorm(4, 128, eps=1e-05, affine=True)
+          (conv_feature): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+          (linear_time): Linear(in_features=128, out_features=128, bias=True)
+          (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+          (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+          (residual_layer): Identity()
+        )
+      )
+      (decoders): ModuleList(
+        (0): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 256, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(256, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=128, bias=True)
+            (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(256, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+        (1): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 256, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(256, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=128, bias=True)
+            (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(256, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+        (2): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 256, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(256, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=128, bias=True)
+            (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(256, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+          (1): Upsample(
+            (conv): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+          )
+        )
+        (3): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 256, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(256, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=128, bias=True)
+            (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(256, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+          (1): UNET_AttentionBlock(
+            (groupnorm): GroupNorm(4, 128, eps=1e-06, affine=True)
+            (conv_input): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+            (layernorm_1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+            (attention_1): SelfAttention(
+              (in_proj): Linear(in_features=128, out_features=384, bias=False)
+              (out_proj): Linear(in_features=128, out_features=128, bias=True)
+            )
+            (layernorm_3): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+            (linear_geglu_1): Linear(in_features=128, out_features=1024, bias=True)
+            (linear_geglu_2): Linear(in_features=512, out_features=128, bias=True)
+            (conv_output): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+        (4): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 256, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(256, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=128, bias=True)
+            (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(256, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+          (1): UNET_AttentionBlock(
+            (groupnorm): GroupNorm(4, 128, eps=1e-06, affine=True)
+            (conv_input): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+            (layernorm_1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+            (attention_1): SelfAttention(
+              (in_proj): Linear(in_features=128, out_features=384, bias=False)
+              (out_proj): Linear(in_features=128, out_features=128, bias=True)
+            )
+            (layernorm_3): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+            (linear_geglu_1): Linear(in_features=128, out_features=1024, bias=True)
+            (linear_geglu_2): Linear(in_features=512, out_features=128, bias=True)
+            (conv_output): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+        (5): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 192, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(192, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=128, bias=True)
+            (groupnorm_merged): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(192, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+          (1): UNET_AttentionBlock(
+            (groupnorm): GroupNorm(4, 128, eps=1e-06, affine=True)
+            (conv_input): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+            (layernorm_1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+            (attention_1): SelfAttention(
+              (in_proj): Linear(in_features=128, out_features=384, bias=False)
+              (out_proj): Linear(in_features=128, out_features=128, bias=True)
+            )
+            (layernorm_3): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+            (linear_geglu_1): Linear(in_features=128, out_features=1024, bias=True)
+            (linear_geglu_2): Linear(in_features=512, out_features=128, bias=True)
+            (conv_output): Conv3d(128, 128, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+          (2): Upsample(
+            (conv): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+          )
+        )
+        (6): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 192, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(192, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=64, bias=True)
+            (groupnorm_merged): GroupNorm(4, 64, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(64, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(192, 64, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+        (7): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 128, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(128, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=64, bias=True)
+            (groupnorm_merged): GroupNorm(4, 64, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(64, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(128, 64, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+        (8): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 96, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(96, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=64, bias=True)
+            (groupnorm_merged): GroupNorm(4, 64, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(64, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(96, 64, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+          (1): Upsample(
+            (conv): Conv3d(64, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+          )
+        )
+        (9): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 96, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(96, 32, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=32, bias=True)
+            (groupnorm_merged): GroupNorm(4, 32, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(32, 32, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(96, 32, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+        (10): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 64, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(64, 32, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=32, bias=True)
+            (groupnorm_merged): GroupNorm(4, 32, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(32, 32, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(64, 32, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+        (11): SwitchSequential(
+          (0): UNET_ResidualBlock(
+            (groupnorm_feature): GroupNorm(4, 64, eps=1e-05, affine=True)
+            (conv_feature): Conv3d(64, 32, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (linear_time): Linear(in_features=128, out_features=32, bias=True)
+            (groupnorm_merged): GroupNorm(4, 32, eps=1e-05, affine=True)
+            (conv_merged): Conv3d(32, 32, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+            (residual_layer): Conv3d(64, 32, kernel_size=(1, 1, 1), stride=(1, 1, 1))
+          )
+        )
+      )
+    )
+    (final): UNET_OutputLayer(
+      (groupnorm): GroupNorm(4, 32, eps=1e-05, affine=True)
+      (conv): Conv3d(32, 1, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+    )
+  )
+)
+
+2025-06-01 16:35:53,520 - Loss information:
+ using JointLoss (ssim_weight=1 beta=0.1) 
+2025-06-01 16:35:53,596 - Loading optimizer from /home/wenbocheng/dif/experiment/exp_19/checkpoint/diffusion_train_current.pth.
+2025-06-01 16:35:58,844 - Data information:
+ Len data loader: 9640. 
+ Len val data loader: 1375.
+2025-06-01 16:35:58,845 - Starting from epoch 184
+2025-06-01 16:35:58,856 - Training information:
+ batch size: 30
+ learning rate: 5.9e-05
+ number of epochs: 300
+ number of workers: 4
+ idle precision: use_mixed
+
+2025-06-01 16:35:58,856 - Starting Epoch 185/300
+2025-06-01 21:01:32,337 - New minimum loss found. Saving/covering model to /home/wenbocheng/dif/experiment/exp_20/checkpoint/diffusion_train_min.pth, with val_loss: 0.0021
+2025-06-01 21:01:32,346 - Epoch 185/300 finished. 
+ Time taken: 04:25:33. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000059
+2025-06-01 21:01:32,357 - Starting Epoch 186/300
+2025-06-01 22:51:30,189 - Epoch 186/300 finished. 
+ Time taken: 01:49:57. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000059
+2025-06-01 22:51:30,206 - Starting Epoch 187/300
+2025-06-02 02:18:48,946 - Epoch 187/300 finished. 
+ Time taken: 03:27:18. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000059
+2025-06-02 02:18:48,959 - Starting Epoch 188/300
+2025-06-02 04:53:24,735 - Epoch 188/300 finished. 
+ Time taken: 02:34:35. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000059
+2025-06-02 04:53:24,756 - Starting Epoch 189/300
+2025-06-02 07:11:17,627 - New minimum loss found. Saving/covering model to /home/wenbocheng/dif/experiment/exp_20/checkpoint/diffusion_train_min.pth, with val_loss: 0.0021
+2025-06-02 07:11:17,636 - Epoch 189/300 finished. 
+ Time taken: 02:17:52. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000059
+2025-06-02 07:11:17,648 - Starting Epoch 190/300
+2025-06-02 10:43:27,838 - New minimum loss found. Saving/covering model to /home/wenbocheng/dif/experiment/exp_20/checkpoint/diffusion_train_min.pth, with val_loss: 0.0020
+2025-06-02 10:43:27,848 - Epoch 190/300 finished. 
+ Time taken: 03:32:10. Train loss: 0.0021. Val loss: 0.0020. LR: 0.000059
+2025-06-02 10:43:27,859 - Starting Epoch 191/300
+2025-06-02 12:51:49,168 - Epoch 191/300 finished. 
+ Time taken: 02:08:21. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000059
+2025-06-02 12:51:49,188 - Starting Epoch 192/300
+2025-06-02 15:45:48,827 - Epoch 192/300 finished. 
+ Time taken: 02:53:59. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000059
+2025-06-02 15:45:48,842 - Starting Epoch 193/300
+2025-06-02 18:14:55,608 - Epoch 193/300 finished. 
+ Time taken: 02:29:06. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000059
+2025-06-02 18:14:55,622 - Starting Epoch 194/300
+2025-06-02 20:24:50,256 - Epoch 194/300 finished. 
+ Time taken: 02:09:54. Train loss: 0.0021. Val loss: 0.0020. LR: 0.000059
+2025-06-02 20:24:50,272 - Starting Epoch 195/300
+2025-06-02 23:42:44,494 - Epoch 195/300 finished. 
+ Time taken: 03:17:54. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000059
+2025-06-02 23:42:44,521 - Starting Epoch 196/300
+2025-06-03 01:52:04,081 - Epoch 196/300 finished. 
+ Time taken: 02:09:19. Train loss: 0.0021. Val loss: 0.0022. LR: 0.000059
+2025-06-03 01:52:04,095 - Starting Epoch 197/300
+2025-06-03 06:33:11,797 - Epoch 197/300 finished. 
+ Time taken: 04:41:07. Train loss: 0.0021. Val loss: 0.0020. LR: 0.000059
+2025-06-03 06:33:11,827 - Starting Epoch 198/300
+2025-06-03 09:01:59,747 - Epoch 198/300 finished. 
+ Time taken: 02:28:47. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000053
+2025-06-03 09:01:59,764 - Starting Epoch 199/300
+2025-06-03 10:42:11,501 - Epoch 199/300 finished. 
+ Time taken: 01:40:11. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000053
+2025-06-03 10:42:11,518 - Starting Epoch 200/300
+2025-06-03 12:47:35,009 - Epoch 200/300 finished. 
+ Time taken: 02:05:23. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000053
+2025-06-03 12:47:35,038 - Starting Epoch 201/300
+2025-06-03 14:51:39,619 - Epoch 201/300 finished. 
+ Time taken: 02:04:04. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000053
+2025-06-03 14:51:39,634 - Starting Epoch 202/300
+2025-06-03 16:52:42,957 - Epoch 202/300 finished. 
+ Time taken: 02:01:03. Train loss: 0.0021. Val loss: 0.0020. LR: 0.000053
+2025-06-03 16:52:42,988 - Starting Epoch 203/300
+2025-06-03 19:52:39,436 - Epoch 203/300 finished. 
+ Time taken: 02:59:56. Train loss: 0.0021. Val loss: 0.0020. LR: 0.000053
+2025-06-03 19:52:39,452 - Starting Epoch 204/300
+2025-06-03 22:15:11,835 - Epoch 204/300 finished. 
+ Time taken: 02:22:32. Train loss: 0.0021. Val loss: 0.0020. LR: 0.000053
+2025-06-03 22:15:11,849 - Starting Epoch 205/300
+2025-06-04 01:54:27,056 - Epoch 205/300 finished. 
+ Time taken: 03:39:15. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000053
+2025-06-04 01:54:27,077 - Starting Epoch 206/300
+2025-06-04 04:00:49,343 - Epoch 206/300 finished. 
+ Time taken: 02:06:22. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000053
+2025-06-04 04:00:49,364 - Starting Epoch 207/300
+2025-06-04 07:02:25,280 - Epoch 207/300 finished. 
+ Time taken: 03:01:35. Train loss: 0.0021. Val loss: 0.0023. LR: 0.000048
+2025-06-04 07:02:25,299 - Starting Epoch 208/300
+2025-06-04 10:00:29,891 - Epoch 208/300 finished. 
+ Time taken: 02:58:04. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000048
+2025-06-04 10:00:29,926 - Starting Epoch 209/300
+2025-06-04 13:12:26,769 - Epoch 209/300 finished. 
+ Time taken: 03:11:56. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000048
+2025-06-04 13:12:26,788 - Starting Epoch 210/300
+2025-06-04 17:52:04,813 - Epoch 210/300 finished. 
+ Time taken: 04:39:38. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000048
+2025-06-04 17:52:04,838 - Starting Epoch 211/300
+2025-06-04 23:15:46,798 - Epoch 211/300 finished. 
+ Time taken: 05:23:41. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000048
+2025-06-04 23:15:46,829 - Starting Epoch 212/300
+2025-06-05 03:20:00,048 - Epoch 212/300 finished. 
+ Time taken: 04:04:13. Train loss: 0.0021. Val loss: 0.0020. LR: 0.000048
+2025-06-05 03:20:00,081 - Starting Epoch 213/300
+2025-06-05 09:20:39,156 - Epoch 213/300 finished. 
+ Time taken: 06:00:39. Train loss: 0.0021. Val loss: 0.0020. LR: 0.000048
+2025-06-05 09:20:39,174 - Starting Epoch 214/300
+2025-06-05 12:13:39,412 - Epoch 214/300 finished. 
+ Time taken: 02:53:00. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000048
+2025-06-05 12:13:39,426 - Starting Epoch 215/300
+2025-06-05 16:54:41,645 - Epoch 215/300 finished. 
+ Time taken: 04:41:02. Train loss: 0.0020. Val loss: 0.0022. LR: 0.000048
+2025-06-05 16:54:41,674 - Starting Epoch 216/300
+2025-06-05 22:19:03,671 - Epoch 216/300 finished. 
+ Time taken: 05:24:21. Train loss: 0.0021. Val loss: 0.0020. LR: 0.000043
+2025-06-05 22:19:03,701 - Starting Epoch 217/300
+2025-06-06 01:35:31,733 - Epoch 217/300 finished. 
+ Time taken: 03:16:28. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000043
+2025-06-06 01:35:31,758 - Starting Epoch 218/300
+2025-06-06 07:37:31,523 - New minimum loss found. Saving/covering model to /home/wenbocheng/dif/experiment/exp_20/checkpoint/diffusion_train_min.pth, with val_loss: 0.0020
+2025-06-06 07:37:31,531 - Epoch 218/300 finished. 
+ Time taken: 06:01:59. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000043
+2025-06-06 07:37:31,546 - Starting Epoch 219/300
+2025-06-06 12:57:46,190 - Epoch 219/300 finished. 
+ Time taken: 05:20:14. Train loss: 0.0020. Val loss: 0.0022. LR: 0.000043
+2025-06-06 12:57:46,234 - Starting Epoch 220/300
+2025-06-06 16:40:40,321 - Epoch 220/300 finished. 
+ Time taken: 03:42:54. Train loss: 0.0021. Val loss: 0.0021. LR: 0.000043
+2025-06-06 16:40:40,346 - Starting Epoch 221/300
+2025-06-06 20:39:38,497 - Epoch 221/300 finished. 
+ Time taken: 03:58:58. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000043
+2025-06-06 20:39:38,524 - Starting Epoch 222/300
+2025-06-07 00:03:35,627 - Epoch 222/300 finished. 
+ Time taken: 03:23:57. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000043
+2025-06-07 00:03:35,645 - Starting Epoch 223/300
+2025-06-07 02:34:10,528 - Epoch 223/300 finished. 
+ Time taken: 02:30:34. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000039
+2025-06-07 02:34:10,548 - Starting Epoch 224/300
+2025-06-07 06:51:40,950 - New minimum loss found. Saving/covering model to /home/wenbocheng/dif/experiment/exp_20/checkpoint/diffusion_train_min.pth, with val_loss: 0.0020
+2025-06-07 06:51:40,962 - Epoch 224/300 finished. 
+ Time taken: 04:17:30. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000039
+2025-06-07 06:51:40,977 - Starting Epoch 225/300
+2025-06-07 09:18:11,645 - New minimum loss found. Saving/covering model to /home/wenbocheng/dif/experiment/exp_20/checkpoint/diffusion_train_min.pth, with val_loss: 0.0019
+2025-06-07 09:18:11,659 - Epoch 225/300 finished. 
+ Time taken: 02:26:30. Train loss: 0.0020. Val loss: 0.0019. LR: 0.000039
+2025-06-07 09:18:11,675 - Starting Epoch 226/300
+2025-06-07 12:55:33,022 - Epoch 226/300 finished. 
+ Time taken: 03:37:21. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000039
+2025-06-07 12:55:33,047 - Starting Epoch 227/300
+2025-06-07 15:06:06,801 - Epoch 227/300 finished. 
+ Time taken: 02:10:33. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000039
+2025-06-07 15:06:06,832 - Starting Epoch 228/300
+2025-06-07 17:16:53,139 - Epoch 228/300 finished. 
+ Time taken: 02:10:46. Train loss: 0.0021. Val loss: 0.0020. LR: 0.000039
+2025-06-07 17:16:53,168 - Starting Epoch 229/300
+2025-06-07 20:47:50,324 - Epoch 229/300 finished. 
+ Time taken: 03:30:57. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000039
+2025-06-07 20:47:50,340 - Starting Epoch 230/300
+2025-06-07 22:07:08,819 - Epoch 230/300 finished. 
+ Time taken: 01:19:18. Train loss: 0.0020. Val loss: 0.0022. LR: 0.000039
+2025-06-07 22:07:08,839 - Starting Epoch 231/300
+2025-06-07 23:33:05,149 - Epoch 231/300 finished. 
+ Time taken: 01:25:56. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000039
+2025-06-07 23:33:05,167 - Starting Epoch 232/300
+2025-06-08 02:57:50,598 - Epoch 232/300 finished. 
+ Time taken: 03:24:45. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000039
+2025-06-08 02:57:50,619 - Starting Epoch 233/300
+2025-06-08 04:58:31,590 - Epoch 233/300 finished. 
+ Time taken: 02:00:40. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000039
+2025-06-08 04:58:31,620 - Starting Epoch 234/300
+2025-06-08 07:54:05,563 - Epoch 234/300 finished. 
+ Time taken: 02:55:33. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000039
+2025-06-08 07:54:05,598 - Starting Epoch 235/300
+2025-06-08 10:52:49,990 - Epoch 235/300 finished. 
+ Time taken: 02:58:44. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000039
+2025-06-08 10:52:50,007 - Starting Epoch 236/300
+2025-06-08 12:58:22,563 - New minimum loss found. Saving/covering model to /home/wenbocheng/dif/experiment/exp_20/checkpoint/diffusion_train_min.pth, with val_loss: 0.0019
+2025-06-08 12:58:22,583 - Epoch 236/300 finished. 
+ Time taken: 02:05:32. Train loss: 0.0020. Val loss: 0.0019. LR: 0.000035
+2025-06-08 12:58:22,602 - Starting Epoch 237/300
+2025-06-08 16:49:38,747 - Epoch 237/300 finished. 
+ Time taken: 03:51:16. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000035
+2025-06-08 16:49:38,769 - Starting Epoch 238/300
+2025-06-08 19:01:44,295 - Epoch 238/300 finished. 
+ Time taken: 02:12:05. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000035
+2025-06-08 19:01:44,317 - Starting Epoch 239/300
+2025-06-08 21:49:46,817 - Epoch 239/300 finished. 
+ Time taken: 02:48:02. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000035
+2025-06-08 21:49:46,845 - Starting Epoch 240/300
+2025-06-09 01:13:35,042 - Epoch 240/300 finished. 
+ Time taken: 03:23:48. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000035
+2025-06-09 01:13:35,057 - Starting Epoch 241/300
+2025-06-09 03:37:24,172 - Epoch 241/300 finished. 
+ Time taken: 02:23:49. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000035
+2025-06-09 03:37:24,195 - Starting Epoch 242/300
+2025-06-09 07:54:49,628 - Epoch 242/300 finished. 
+ Time taken: 04:17:25. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000035
+2025-06-09 07:54:49,646 - Starting Epoch 243/300
+2025-06-09 10:05:10,730 - Epoch 243/300 finished. 
+ Time taken: 02:10:21. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000035
+2025-06-09 10:05:10,749 - Starting Epoch 244/300
+2025-06-09 12:55:24,687 - Epoch 244/300 finished. 
+ Time taken: 02:50:13. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000035
+2025-06-09 12:55:24,721 - Starting Epoch 245/300
+2025-06-09 15:41:13,763 - Epoch 245/300 finished. 
+ Time taken: 02:45:49. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000035
+2025-06-09 15:41:13,791 - Starting Epoch 246/300
+2025-06-09 17:48:42,738 - Epoch 246/300 finished. 
+ Time taken: 02:07:28. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000035
+2025-06-09 17:48:42,758 - Starting Epoch 247/300
+2025-06-09 21:18:00,884 - Epoch 247/300 finished. 
+ Time taken: 03:29:18. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000035
+2025-06-09 21:18:00,902 - Starting Epoch 248/300
+2025-06-09 23:49:21,576 - Epoch 248/300 finished. 
+ Time taken: 02:31:20. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000035
+2025-06-09 23:49:21,601 - Starting Epoch 249/300
+2025-06-10 01:44:39,506 - Epoch 249/300 finished. 
+ Time taken: 01:55:17. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000035
+2025-06-10 01:44:39,532 - Starting Epoch 250/300
+2025-06-10 06:30:59,527 - Epoch 250/300 finished. 
+ Time taken: 04:46:19. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000035
+2025-06-10 06:30:59,552 - Starting Epoch 251/300
+2025-06-10 09:11:55,034 - Epoch 251/300 finished. 
+ Time taken: 02:40:55. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000035
+2025-06-10 09:11:55,052 - Starting Epoch 252/300
+2025-06-10 14:09:31,720 - Epoch 252/300 finished. 
+ Time taken: 04:57:36. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000032
+2025-06-10 14:09:31,735 - Starting Epoch 253/300
+2025-06-10 16:03:16,727 - Epoch 253/300 finished. 
+ Time taken: 01:53:44. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000032
+2025-06-10 16:03:16,744 - Starting Epoch 254/300
+2025-06-10 21:18:37,198 - Epoch 254/300 finished. 
+ Time taken: 05:15:20. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000032
+2025-06-10 21:18:37,216 - Starting Epoch 255/300
+2025-06-10 23:41:59,546 - Epoch 255/300 finished. 
+ Time taken: 02:23:22. Train loss: 0.0020. Val loss: 0.0019. LR: 0.000032
+2025-06-10 23:41:59,579 - Starting Epoch 256/300
+2025-06-11 05:29:20,864 - Epoch 256/300 finished. 
+ Time taken: 05:47:21. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000032
+2025-06-11 05:29:20,905 - Starting Epoch 257/300
+2025-06-11 09:48:35,474 - Epoch 257/300 finished. 
+ Time taken: 04:19:14. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000032
+2025-06-11 09:48:35,502 - Starting Epoch 258/300
+2025-06-11 15:35:22,833 - Epoch 258/300 finished. 
+ Time taken: 05:46:47. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000032
+2025-06-11 15:35:22,851 - Starting Epoch 259/300
+2025-06-11 20:44:59,675 - Epoch 259/300 finished. 
+ Time taken: 05:09:36. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000028
+2025-06-11 20:44:59,688 - Starting Epoch 260/300
+2025-06-12 00:36:41,764 - Epoch 260/300 finished. 
+ Time taken: 03:51:42. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000028
+2025-06-12 00:36:41,796 - Starting Epoch 261/300
+2025-06-12 06:39:43,691 - Epoch 261/300 finished. 
+ Time taken: 06:03:01. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000028
+2025-06-12 06:39:43,713 - Starting Epoch 262/300
+2025-06-12 12:06:18,965 - Epoch 262/300 finished. 
+ Time taken: 05:26:35. Train loss: 0.0019. Val loss: 0.0019. LR: 0.000028
+2025-06-12 12:06:18,978 - Starting Epoch 263/300
+2025-06-12 16:04:06,797 - Epoch 263/300 finished. 
+ Time taken: 03:57:47. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000028
+2025-06-12 16:04:06,813 - Starting Epoch 264/300
+2025-06-12 17:42:51,887 - Epoch 264/300 finished. 
+ Time taken: 01:38:45. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000028
+2025-06-12 17:42:51,899 - Starting Epoch 265/300
+2025-06-12 19:49:53,741 - Epoch 265/300 finished. 
+ Time taken: 02:07:01. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000028
+2025-06-12 19:49:53,790 - Starting Epoch 266/300
+2025-06-12 22:07:06,877 - Epoch 266/300 finished. 
+ Time taken: 02:17:13. Train loss: 0.0020. Val loss: 0.0019. LR: 0.000028
+2025-06-12 22:07:06,901 - Starting Epoch 267/300
+2025-06-13 00:52:49,220 - Epoch 267/300 finished. 
+ Time taken: 02:45:42. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000028
+2025-06-13 00:52:49,236 - Starting Epoch 268/300
+2025-06-13 05:01:29,574 - Epoch 268/300 finished. 
+ Time taken: 04:08:40. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000028
+2025-06-13 05:01:29,594 - Starting Epoch 269/300
+2025-06-13 07:19:14,103 - Epoch 269/300 finished. 
+ Time taken: 02:17:44. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000026
+2025-06-13 07:19:14,124 - Starting Epoch 270/300
+2025-06-13 11:51:28,715 - Epoch 270/300 finished. 
+ Time taken: 04:32:14. Train loss: 0.0019. Val loss: 0.0020. LR: 0.000026
+2025-06-13 11:51:28,733 - Starting Epoch 271/300
+2025-06-13 13:55:31,364 - Epoch 271/300 finished. 
+ Time taken: 02:04:02. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000026
+2025-06-13 13:55:31,385 - Starting Epoch 272/300
+2025-06-13 15:57:24,994 - Epoch 272/300 finished. 
+ Time taken: 02:01:53. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000026
+2025-06-13 15:57:25,018 - Starting Epoch 273/300
+2025-06-13 20:15:14,755 - Epoch 273/300 finished. 
+ Time taken: 04:17:49. Train loss: 0.0019. Val loss: 0.0020. LR: 0.000026
+2025-06-13 20:15:14,771 - Starting Epoch 274/300
+2025-06-13 22:37:36,470 - Epoch 274/300 finished. 
+ Time taken: 02:22:21. Train loss: 0.0019. Val loss: 0.0020. LR: 0.000026
+2025-06-13 22:37:36,493 - Starting Epoch 275/300
+2025-06-14 03:33:17,303 - Epoch 275/300 finished. 
+ Time taken: 04:55:40. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000026
+2025-06-14 03:33:17,324 - Starting Epoch 276/300
+2025-06-14 05:52:56,737 - Epoch 276/300 finished. 
+ Time taken: 02:19:39. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000023
+2025-06-14 05:52:56,758 - Starting Epoch 277/300
+2025-06-14 09:07:44,398 - Epoch 277/300 finished. 
+ Time taken: 03:14:47. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000023
+2025-06-14 09:07:44,437 - Starting Epoch 278/300
+2025-06-14 13:08:56,747 - Epoch 278/300 finished. 
+ Time taken: 04:01:12. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000023
+2025-06-14 13:08:56,769 - Starting Epoch 279/300
+2025-06-14 15:25:28,984 - Epoch 279/300 finished. 
+ Time taken: 02:16:32. Train loss: 0.0019. Val loss: 0.0020. LR: 0.000023
+2025-06-14 15:25:29,013 - Starting Epoch 280/300
+2025-06-14 19:53:00,634 - Epoch 280/300 finished. 
+ Time taken: 04:27:31. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000023
+2025-06-14 19:53:00,651 - Starting Epoch 281/300
+2025-06-14 21:55:04,247 - Epoch 281/300 finished. 
+ Time taken: 02:02:03. Train loss: 0.0020. Val loss: 0.0019. LR: 0.000023
+2025-06-14 21:55:04,269 - Starting Epoch 282/300
+2025-06-15 00:57:52,500 - Epoch 282/300 finished. 
+ Time taken: 03:02:48. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000023
+2025-06-15 00:57:52,534 - Starting Epoch 283/300
+2025-06-15 05:41:19,491 - Epoch 283/300 finished. 
+ Time taken: 04:43:26. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000023
+2025-06-15 05:41:19,512 - Starting Epoch 284/300
+2025-06-15 08:25:11,090 - Epoch 284/300 finished. 
+ Time taken: 02:43:51. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000023
+2025-06-15 08:25:11,110 - Starting Epoch 285/300
+2025-06-15 14:04:07,269 - Epoch 285/300 finished. 
+ Time taken: 05:38:56. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000023
+2025-06-15 14:04:07,288 - Starting Epoch 286/300
+2025-06-15 16:36:49,921 - Epoch 286/300 finished. 
+ Time taken: 02:32:42. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000021
+2025-06-15 16:36:49,962 - Starting Epoch 287/300
+2025-06-15 21:38:43,867 - Epoch 287/300 finished. 
+ Time taken: 05:01:53. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000021
+2025-06-15 21:38:43,887 - Starting Epoch 288/300
+2025-06-15 23:58:36,222 - Epoch 288/300 finished. 
+ Time taken: 02:19:52. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000021
+2025-06-15 23:58:36,277 - Starting Epoch 289/300
+2025-06-16 04:02:14,373 - Epoch 289/300 finished. 
+ Time taken: 04:03:38. Train loss: 0.0019. Val loss: 0.0020. LR: 0.000021
+2025-06-16 04:02:14,393 - Starting Epoch 290/300
+2025-06-16 07:10:49,841 - Epoch 290/300 finished. 
+ Time taken: 03:08:35. Train loss: 0.0019. Val loss: 0.0020. LR: 0.000021
+2025-06-16 07:10:49,880 - Starting Epoch 291/300
+2025-06-16 09:42:43,321 - Epoch 291/300 finished. 
+ Time taken: 02:31:53. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000021
+2025-06-16 09:42:43,349 - Starting Epoch 292/300
+2025-06-16 13:25:33,870 - Epoch 292/300 finished. 
+ Time taken: 03:42:50. Train loss: 0.0020. Val loss: 0.0021. LR: 0.000021
+2025-06-16 13:25:33,888 - Starting Epoch 293/300
+2025-06-16 14:51:35,205 - Epoch 293/300 finished. 
+ Time taken: 01:26:01. Train loss: 0.0019. Val loss: 0.0020. LR: 0.000019
+2025-06-16 14:51:35,220 - Starting Epoch 294/300
+2025-06-16 16:24:04,961 - Epoch 294/300 finished. 
+ Time taken: 01:32:29. Train loss: 0.0019. Val loss: 0.0021. LR: 0.000019
+2025-06-16 16:24:04,976 - Starting Epoch 295/300
+2025-06-16 18:19:50,939 - Epoch 295/300 finished. 
+ Time taken: 01:55:45. Train loss: 0.0019. Val loss: 0.0020. LR: 0.000019
+2025-06-16 18:19:50,960 - Starting Epoch 296/300
+2025-06-16 20:01:20,224 - Epoch 296/300 finished. 
+ Time taken: 01:41:29. Train loss: 0.0019. Val loss: 0.0021. LR: 0.000019
+2025-06-16 20:01:20,242 - Starting Epoch 297/300
+2025-06-16 21:34:47,637 - Epoch 297/300 finished. 
+ Time taken: 01:33:27. Train loss: 0.0019. Val loss: 0.0020. LR: 0.000019
+2025-06-16 21:34:47,669 - Starting Epoch 298/300
+2025-06-16 23:20:18,151 - Epoch 298/300 finished. 
+ Time taken: 01:45:30. Train loss: 0.0020. Val loss: 0.0020. LR: 0.000019
+2025-06-16 23:20:18,184 - Starting Epoch 299/300
+2025-06-17 01:05:27,530 - Epoch 299/300 finished. 
+ Time taken: 01:45:09. Train loss: 0.0019. Val loss: 0.0019. LR: 0.000019
+2025-06-17 01:05:27,549 - Starting Epoch 300/300
+2025-06-17 02:37:57,889 - Epoch 300/300 finished. 
+ Time taken: 01:32:30. Train loss: 0.0019. Val loss: 0.0020. LR: 0.000019

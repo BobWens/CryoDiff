@@ -1,0 +1,15 @@
+num_heads: 4
+num_embedding_dimensions: 32
+model_name: diffusion
+beta_start: 0.00085
+beta_end: 0.025
+num_training_steps: 1000
+pmdd: True
+res: None
+mc_number: 5
+n_variance_inference_steps: 10
+edge_size: 0
+n_inference_steps: 20
+batch_size: 108
+core_size: 16
+var_core_size: 24
